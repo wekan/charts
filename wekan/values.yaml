@@ -33,7 +33,7 @@ serviceAccounts:
 ##
 image:
   repository: ghcr.io/wekan/wekan
-  tag: v13.42
+  tag: v13.43
   pullPolicy: IfNotPresent
 
 ## Configuration for wekan component
