@@ -104,8 +104,16 @@ spec:
             # The image already defaults to all of these; they are written out so
             # `kubectl describe` says what the database is doing without anyone
             # having to know the image's defaults.
+            {{- $handlerOverride := false }}
+            {{- range .Values.ferretdb.env }}
+              {{- if eq .name "FERRETDB_HANDLER" }}
+                {{- $handlerOverride = true }}
+              {{- end }}
+            {{- end }}
+            {{- if not $handlerOverride }}
             - name: FERRETDB_HANDLER
-              value: "sqlite"
+              value: {{ .Values.ferretdb.handler | default "sqlite" | quote }}
+            {{- end }}
             - name: FERRETDB_SQLITE_URL
               value: "file:{{ .Values.ferretdb.dataPath }}/"
             - name: FERRETDB_STATE_DIR
@@ -114,9 +122,14 @@ spec:
               value: "0.0.0.0:27017"
             - name: FERRETDB_TELEMETRY
               value: "disable"
-            {{- range $key := .Values.ferretdb.env }}
-            - name: {{ $key.name }}
-              value: {{ $key.value | quote }}
+            {{- range .Values.ferretdb.env }}
+            - name: {{ .name }}
+              {{- if hasKey . "valueFrom" }}
+              valueFrom:
+                {{- toYaml .valueFrom | nindent 16 }}
+              {{- else }}
+              value: {{ .value | quote }}
+              {{- end }}
             {{- end }}
           volumeMounts:
             - name: ferretdb-data
