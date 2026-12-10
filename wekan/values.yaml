@@ -33,7 +33,7 @@ serviceAccounts:
 ##
 image:
   repository: ghcr.io/wekan/wekan
-  tag: v13.50
+  tag: v13.51
   pullPolicy: IfNotPresent
 
 ## Configuration for wekan component
@@ -118,12 +118,12 @@ env:
 ## webhooks, accounts lockout, notifications, logging - all of it is below.
 ##
 ## ---------------------------------------------------------------------------
-# FerretDB v1 deployments are polling-only. Use docker-compose.yml (mongodb profile)
+# FerretDB v1 deployments are polling-only. Use the mongodb profile
 # for MongoDB replica-set/change-stream reactivity.
 #  - name: "DEFAULT_METEOR_REACTIVITY_ORDER"
 #    value: "polling"
 #  - name: "METEOR_REACTIVITY_ORDER"
-#    value: "polling"
+#    value: "${WEKAN_REACTIVITY:-polling}"
 # uws does not work at s390x. sockjs works.
 # sockjs is the only transport WeKan ships: no bundle or image carries
 # uWebSockets.js, and DDP_TRANSPORT=uws is coerced to sockjs at startup.
@@ -145,12 +145,14 @@ env:
 #    value: "/run/secrets/s3_secret_key"
 # -----------------------------------------------------------------
 # ==== MONGO_URL — points to FerretDB (MongoDB-compatible) ====
-#  - name: "MONGO_URL"
-#    value: "mongodb://wekan-ferretdb:27017/wekan?directConnection=true"
+# Bundled MongoDB: mongodb://wekandb:27017/wekan?replicaSet=rs0
+# Bundled FerretDB 2: mongodb://ferretdb:PASSWORD@ferretdb2:27017/wekan?authMechanism=PLAIN
 # directConnection: FerretDB answers as a one-member replica set whose
 # member is its listen address 0.0.0.0, which is nowhere from this container.
 #  - name: "MONGO_URL"
-#    value: "mongodb://ferretdb:27017/wekan?directConnection=true"
+#    value: "${WEKAN_MONGO_URL:-mongodb://ferretdb:27017/wekan?directConnection=true}"
+#  - name: "MONGO_OPLOG_URL"
+#    value: "${WEKAN_MONGO_OPLOG_URL:-}"
 #  - name: "MONGO_URL_FILE"
 #    value: "/run/secrets/mongo_url"
 # ---------------------------------------------------------------
@@ -1389,10 +1391,6 @@ env:
 #  - name: "WAIT_SPINNER"
 #    value: "Bounce"
 # ---------------------------------------------------------------------
-# Wait for MongoDB to be healthy (replica-set primary elected) before
-# starting WeKan, so index creation does not crash with "Topology is closed".
-# If you use FerretDB instead, comment out the wekandb block below and
-# uncomment the wekan-ferretdb block.
 ## ---------------------------------------------------------------------------
 
 # Additional environment variables for Wekan mapped from Secret or ConfigMap
