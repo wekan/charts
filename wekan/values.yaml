@@ -12,7 +12,7 @@
 # Running WeKan in PRODUCTION - reverse proxy, TLS, backups and restore, logs,
 # and the rest of what a real deployment needs - is documented at
 #
-#   https://github.com/wekan/wekan/tree/main/docs/Platforms/FOSS/Container/Docker/Meteor3
+#   https://wekan.fi/docs/Platforms/FOSS/Container/Docker/Meteor3/
 #
 # It is written for Docker, and everything in it that is about WeKan rather than
 # about Docker applies here unchanged.
@@ -53,7 +53,7 @@ dbname: wekan
 ##
 ## Running WeKan in production - reverse proxies, TLS, backups, restore, logs,
 ## the lot - is documented at
-## https://github.com/wekan/wekan/tree/main/docs/Platforms/FOSS/Container/Docker/Meteor3
+## https://wekan.fi/docs/Platforms/FOSS/Container/Docker/Meteor3/
 ##
 ## https://github.com/wekan/charts/issues/34
 env:
@@ -174,7 +174,7 @@ env:
 # ==== EMAIL SETTINGS ====
 # In Admin Panel / People / Email, enable "Enable below email settings"
 # to reveal additional email sending options below the checkbox.
-#   see https://github.com/wekan/wekan/blob/main/docs/Email/Troubleshooting-Mail.md
+#   see https://wekan.fi/docs/Features/Email/Troubleshooting-Mail/
 #   For SSL in email, change smtp:// to smtps://
 # NOTE: Special characters need to be url-encoded in MAIL_URL.
 #       You can encode those characters for example at: https://www.urlencoder.org
@@ -213,7 +213,7 @@ env:
 #    value: ""
 # ---------------------------------------------------------------
 # ==== OPTIONAL: LOGS AND STATS ====
-# https://github.com/wekan/wekan/blob/main/docs/Features/Troubleshooting/Logs.md
+# https://wekan.fi/docs/Features/Troubleshooting/Logs/
 #
 # Daily export of Wekan changes as JSON to Logstash and ElasticSearch / Kibana (ELK)
 # https://github.com/wekan/wekan-logstash
@@ -239,7 +239,7 @@ env:
 # ---------------------------------------------------------------
 # ==== WEKAN API AND EXPORT BOARD ====
 # Wekan Export Board works when WITH_API=true.
-# https://github.com/wekan/wekan/blob/main/docs/API/REST-API.md
+# https://wekan.fi/docs/API/REST-API/
 # https://github.com/wekan/wekan-gogs
 # If you disable Wekan API with false, Export Board does not work.
 #  - name: "WITH_API"
@@ -391,12 +391,12 @@ env:
 #    value: "https://intra.example.com"
 # -----------------------------------------------------------------
 # ==== METRICS ALLOWED IP ADDRESSES ====
-# https://github.com/wekan/wekan/blob/main/docs/Features/Metrics.md
+# https://wekan.fi/docs/Features/Metrics/
 #  - name: "METRICS_ALLOWED_IP_ADDRESSES"
 #    value: "192.168.0.100,192.168.0.200"
 # -----------------------------------------------------------------
 # ==== ADMIN PANEL ALLOWED IP ADDRESSES ====
-# https://github.com/wekan/wekan/blob/main/docs/Features/Admin-Panel/Admin-Panel-Allowed-Addresses.md
+# https://wekan.fi/docs/Features/Admin-Panel/Admin-Panel-Allowed-Addresses/
 # The IPv4 and IPv6 addresses and CIDR ranges the Admin Panel and the admin
 # REST API can be used from. Set here, it wins over Admin Panel / Settings /
 # Privacy and security. any = no restriction, the way back in after a list
@@ -414,7 +414,7 @@ env:
 #    value: "true"
 # ---------------------------------------------
 # ==== AUTOLOGIN WITH OIDC/OAUTH2 ====
-# https://github.com/wekan/wekan/blob/main/docs/Features/Login-Page/autologin.md
+# https://wekan.fi/docs/Features/Login-Page/autologin/
 #  - name: "OIDC_REDIRECTION_ENABLED"
 #    value: "true"
 # OIDC RP-initiated logout endpoint (end_session_endpoint). When set, the
@@ -431,7 +431,7 @@ env:
 #    value: "true"
 # -----------------------------------------------------------------
 # ==== OAUTH2 AZURE ====
-# https://github.com/wekan/wekan/blob/main/docs/Login/Azure/Azure.md
+# https://wekan.fi/docs/Features/Login-Page/Azure/
 # 1) Register the application with Azure. Make sure you capture
 #    the application ID as well as generate a secret key.
 # 2) Configure the environment variables. This differs slightly
@@ -543,7 +543,7 @@ env:
 #    value: "email"
 # -----------------------------------------------------------------
 # ==== OAUTH2 KEYCLOAK ====
-# https://github.com/wekan/wekan/blob/main/docs/Features/Login-Page/Keycloak/README.md  <== MAPPING INFO, REQUIRED
+# https://wekan.fi/docs/Features/Login-Page/Keycloak/  <== MAPPING INFO, REQUIRED
 #  - name: "OAUTH2_ENABLED"
 #    value: "true"
 # OAuth2 login style: redirect (default) or popup.
@@ -573,7 +573,7 @@ env:
 #    value: "name"
 # -----------------------------------------------------------------
 # ==== OAUTH2 AUTHELIA ====
-# https://github.com/wekan/wekan/blob/main/docs/Features/Login-Page/Authelia.md  <== MAPPING INFO, REQUIRED
+# https://wekan.fi/docs/Features/Login-Page/Authelia/  <== MAPPING INFO, REQUIRED
 # https://www.authelia.com/integration/openid-connect/introduction/
 #  - name: "OAUTH2_ENABLED"
 #    value: "true"
@@ -607,11 +607,11 @@ env:
 # -----------------------------------------------------------------
 # ==== OAUTH2 DOORKEEPER ====
 # https://github.com/wekan/wekan/issues/1874
-# https://github.com/wekan/wekan/blob/main/docs/Login/OAuth2.md2
+# https://wekan.fi/docs/Features/Login-Page/OAuth2/
 # Enable the OAuth2 connection
 #  - name: "OAUTH2_ENABLED"
 #    value: "true"
-# OAuth2 docs: https://github.com/wekan/wekan/blob/main/docs/Login/OAuth2.md
+# OAuth2 docs: https://wekan.fi/docs/Features/Login-Page/OAuth2/
 # OAuth2 login style: redirect (default) or popup.
 #  - name: "OAUTH2_LOGIN_STYLE"
 #    value: "redirect"
@@ -655,8 +655,8 @@ env:
 #    value: ""
 # -----------------------------------------------------------------
 # ==== LDAP: UNCOMMENT ALL TO ENABLE LDAP ====
-# https://github.com/wekan/wekan/blob/main/docs/Login/LDAP.md
-# For Snap settings see https://github.com/wekan/wekan/blob/main/docs/Platforms/FOSS/Container/Snap/Supported-settings-keys.md
+# https://wekan.fi/docs/Features/Login-Page/LDAP/
+# For Snap settings see https://wekan.fi/docs/Platforms/FOSS/Container/Snap/Supported-settings-keys/
 # Most settings work both on Snap and Docker below.
 # Note: Do not add single quotes '' to variables. Having spaces still works without quotes where required.
 #

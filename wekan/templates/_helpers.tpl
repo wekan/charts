@@ -112,7 +112,7 @@ and nowhere more importantly:
 URL is the real difference: on MongoDB it is a replica-set OpLog and Meteor uses
 it; on FerretDB v1 tailing it pins the CPU, so this chart sets no MONGO_OPLOG_URL
 at all. Production deployment notes for either:
-https://github.com/wekan/wekan/tree/main/docs/Platforms/FOSS/Container/Docker/Meteor3
+https://wekan.fi/docs/Platforms/FOSS/Container/Docker/Meteor3/
 */}}
 {{- define "mongodb.url" -}}
 {{- $external := "" -}}

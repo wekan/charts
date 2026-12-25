@@ -164,7 +164,7 @@ there when you are editing rather than only here.
 
 Reverse proxy, TLS, backups and restore, logs, and the rest of what a real
 deployment needs:
-[docs/Platforms/FOSS/Container/Docker/Meteor3](https://github.com/wekan/wekan/tree/main/docs/Platforms/FOSS/Container/Docker/Meteor3).
+[docs/Platforms/FOSS/Container/Docker/Meteor3](https://wekan.fi/docs/Platforms/FOSS/Container/Docker/Meteor3/).
 It is written for Docker, and everything in it that is about WeKan rather than
 about Docker applies to this chart unchanged.
 
