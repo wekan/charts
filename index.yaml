@@ -2,6 +2,36 @@ apiVersion: v1
 entries:
   wekan:
   - annotations:
+      artifacthub.io/changes: "- kind: changed\n  description: WeKan updated to v14.23\n  links:\n    - name: Release notes\n      url: https://github.com/wekan/wekan/releases/tag/v14.23\n    - name: CHANGELOG\n      url: https://github.com/wekan/wekan/blob/main/CHANGELOG.md\n"
+      artifacthub.io/images: "- name: wekan\n  image: ghcr.io/wekan/wekan:v14.23\n- name: ferretdb\n  image: ghcr.io/wekan/ferretdb:latest\n"
+    apiVersion: v2
+    appVersion: '14.23'
+    created: '2026-12-31T11:21:18.039684+00:00'
+    description: Open Source kanban
+    digest: cd72e8148613bf2fb7b0c171c07bfcbb2c536dbfca2e708e5be842497ee48479
+    home: https://wekan.fi
+    icon: https://wekan.fi/wekan-logo.svg
+    keywords:
+    - kanban
+    maintainers:
+    - email: support@wekan.fi
+      name: wekan
+    - email: x@xet7.org
+      name: xet7
+    - email: github@randall.cc
+      name: technotaff
+    - email: jiangyt.cn@gmail.com
+      name: jiangytcn
+    - email: varac@varac.net
+      name: varac
+    name: wekan
+    sources:
+    - https://github.com/wekan/wekan
+    type: application
+    urls:
+    - https://wekan.github.io/charts/wekan-14.23.0.tgz
+    version: 14.23.0
+  - annotations:
       artifacthub.io/changes: "- kind: changed\n  description: WeKan updated to v14.22\n  links:\n    - name: Release notes\n      url: https://github.com/wekan/wekan/releases/tag/v14.22\n    - name: CHANGELOG\n      url: https://github.com/wekan/wekan/blob/main/CHANGELOG.md\n"
       artifacthub.io/images: "- name: wekan\n  image: ghcr.io/wekan/wekan:v14.22\n- name: ferretdb\n  image: ghcr.io/wekan/ferretdb:latest\n"
     apiVersion: v2
@@ -15899,4 +15929,4 @@ entries:
     urls:
     - https://wekan.github.io/charts/wekan-1.1.0.tgz
     version: 1.1.0
-generated: '2026-12-31T08:35:03.978742+00:00'
+generated: '2026-12-31T11:21:18.039684+00:00'
